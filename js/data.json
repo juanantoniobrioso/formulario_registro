@@ -1,0 +1,108 @@
+{
+  "idiomas": [
+    "Español",
+    "Inglés",
+    "Francés",
+    "Alemán",
+    "Italiano",
+    "Portugués",
+    "Chino Mandarín",
+    "Árabe"
+  ],
+  "profesiones": [
+    "Desempleado",
+    "Estudiante",
+    "Ingeniero/a",
+    "Docente",
+    "Médico/a",
+    "Enfermero/a",
+    "Abogado/a",
+    "Administrativo/a",
+    "Autónomo/a",
+    "Jubilado/a"
+  ],
+  "niveles_estudio": [
+    "Sin estudios",
+    "Educación Primaria",
+    "ESO",
+    "Bachillerato",
+    "FP Grado Medio",
+    "FP Grado Superior",
+    "Grado Universitario",
+    "Máster / Doctorado"
+  ],
+  "alergias": [
+    "Ninguna",
+    "Polen",
+    "Ácaros",
+    "Gluten (Celiaquía)",
+    "Lactosa",
+    "Frutos secos",
+    "Marisco",
+    "Penicilina",
+    "Picadura de abeja"
+  ],
+  "datos_geograficos": [
+    {
+      "pais": "España",
+      "ciudades": [
+        {
+          "nombre": "Sevilla",
+          "poblaciones": [
+            "Sevilla Capital",
+            "Dos Hermanas",
+            "Alcalá de Guadaíra",
+            "Utrera",
+            "Mairena del Aljarafe"
+          ]
+        },
+        {
+          "nombre": "Madrid",
+          "poblaciones": [
+            "Madrid Capital",
+            "Móstoles",
+            "Alcalá de Henares",
+            "Fuenlabrada",
+            "Leganés"
+          ]
+        },
+        {
+          "nombre": "Barcelona",
+          "poblaciones": [
+            "Barcelona Capital",
+            "L'Hospitalet de Llobregat",
+            "Badalona",
+            "Terrassa",
+            "Sabadell"
+          ]
+        }
+      ]
+    },
+    {
+      "pais": "Portugal",
+      "ciudades": [
+        {
+          "nombre": "Lisboa",
+          "poblaciones": ["Lisboa", "Sintra", "Cascais", "Amadora"]
+        },
+        {
+          "nombre": "Oporto",
+          "poblaciones": ["Oporto", "Vila Nova de Gaia", "Matosinhos"]
+        }
+      ]
+    },
+    {
+      "pais": "Francia",
+      "ciudades": [
+        {
+          "nombre": "Île-de-France",
+          "poblaciones": ["París", "Boulogne-Billancourt", "Saint-Denis"]
+        },
+        {
+          "nombre": "Provenza-Alpes-Costa Azul",
+          "poblaciones": ["Marsella", "Niza", "Tolón"]
+        }
+      ]
+    }
+  ]
+}
