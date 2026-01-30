@@ -1,6 +1,4 @@
-/* ARCHIVO: js/app.js - VERSIÓN CORREGIDA */
-
-// Expresiones regulares para validaciones (las usaremos más adelante)
+// Expresiones regulares para validaciones
 const regexNIF = /^[0-9]{8}[TRWAGMYFPDXBNJZSQVHLCKE]$/i; 
 const regexCP = /^(?:0[1-9]|[1-4]\d|5[0-2])\d{3}$/; 
 
@@ -44,7 +42,7 @@ async function cargarDatos() {
         // --- 2. CARGA DE DATOS GEOGRÁFICOS ---
         
         // Rellenar PAÍS (Dirección)
-        const selectPais = document.getElementById('direccionPais'); // OJO: ID correcto
+        const selectPais = document.getElementById('direccionPais'); 
         if (selectPais) {
             const listaPaises = datos.datos_geograficos.map(item => item.pais);
             cargarSelectElemento(selectPais, listaPaises);
@@ -59,11 +57,10 @@ async function cargarDatos() {
         });
         document.querySelectorAll('.familiar-ciudad').forEach(sel => cargarSelectElemento(sel, todasLasCiudades));
 
-        console.log("✅ Datos cargados correctamente");
+        console.log("Datos cargados correctamente");
 
     } catch (error) {
-        console.error('❌ Error cargando datos:', error);
-        // Si estás abriendo el archivo directamente, fetch falla. Ver nota abajo.
+        console.error('Error cargando datos:', error);
     }
 }
 
@@ -102,8 +99,8 @@ if (elPais) {
         const selectPoblacion = document.getElementById('direccionPoblacion');
 
         // Resetear
-        cargarSelectElemento(selectCiudad, []); // Vaciar
-        cargarSelectElemento(selectPoblacion, []); // Vaciar
+        cargarSelectElemento(selectCiudad, []);
+        cargarSelectElemento(selectPoblacion, []); 
         selectCiudad.disabled = true;
         selectPoblacion.disabled = true;
 
@@ -126,7 +123,8 @@ if (laCiudad) {
         const paisSeleccionado = document.getElementById('direccionPais').value;
         const selectPoblacion = document.getElementById('direccionPoblacion');
 
-        cargarSelectElemento(selectPoblacion, []); // Vaciar
+        //Resetear
+        cargarSelectElemento(selectPoblacion, []);
         selectPoblacion.disabled = true;
 
         if (ciudadSeleccionada && paisSeleccionado) {
@@ -141,16 +139,14 @@ if (laCiudad) {
     });
 }
 
-// ==========================================
-// 3.5. GESTIÓN DINÁMICA DE FAMILIARES
-// ==========================================
+// GESTIÓN DINÁMICA DE FAMILIARES
 
 const btnAddFamiliar = document.getElementById('btnAddFamiliar');
 const contenedorFamiliares = document.getElementById('contenedorFamiliares');
 
 if (btnAddFamiliar && contenedorFamiliares) {
     btnAddFamiliar.addEventListener('click', () => {
-        // 1. Clonar el primer elemento (el original)
+        // 1. Clonar el primer elemento
         // Usamos el primero como "plantilla" porque ya tiene los selects llenos
         const original = contenedorFamiliares.querySelector('.familiar-entry');
         const nuevoFamiliar = original.cloneNode(true);
@@ -159,7 +155,7 @@ if (btnAddFamiliar && contenedorFamiliares) {
         nuevoFamiliar.querySelectorAll('input').forEach(input => input.value = '');
         nuevoFamiliar.querySelectorAll('select').forEach(select => select.selectedIndex = 0);
 
-        // 3. Configurar el botón de eliminar (la "X")
+        // 3. Configurar el botón de eliminar
         const btnEliminar = nuevoFamiliar.querySelector('.btn-eliminar-familiar');
         if (btnEliminar) {
             btnEliminar.classList.remove('d-none'); // Hacemos visible el botón
@@ -175,9 +171,7 @@ if (btnAddFamiliar && contenedorFamiliares) {
     });
 }
 
-// ==========================================
 // 4. LÓGICA DE VALIDACIÓN Y ENVÍO (BUILDER)
-// ==========================================
 
 const formulario = document.getElementById('registroForm');
 
@@ -189,25 +183,25 @@ formulario.addEventListener('submit', function(event) {
     // Limpiar validaciones previas visuales
     formulario.classList.add('was-validated');
 
-    // 2. Validaciones Personalizadas (NIF y CP)
+    // 2. Validar NIF y código postal
     const nifAlumno = document.getElementById('alumnoNIF');
     const cpDireccion = document.getElementById('direccionCP');
     let esValido = true;
 
-    // A) Validar NIF Alumno (Algoritmo Modulo 23)
+    // A) Validar NIF Alumno 
     if (!validarLetraNIF(nifAlumno.value)) {
         nifAlumno.setCustomValidity("NIF Incorrecto"); // Marca el input como inválido
-        // Forzamos mostrar el error visualmente si Bootstrap no lo hace auto
+        // Forzamos mostrar el error visualmente si Bootstrap no lo hace automaticamente
         nifAlumno.parentElement.querySelector('.invalid-feedback').textContent = "La letra del NIF no corresponde al número.";
         nifAlumno.parentElement.querySelector('.invalid-feedback').style.display = 'block';
         esValido = false;
     } else {
-        nifAlumno.setCustomValidity(""); // Reset
+        nifAlumno.setCustomValidity(""); // Reseteo
         const feedback = nifAlumno.parentElement.querySelector('.invalid-feedback');
         if(feedback) feedback.style.display = 'none';
     }
 
-    // B) Validar Código Postal (Regex)
+    // B) Validar Código Postal
     if (!regexCP.test(cpDireccion.value)) {
         cpDireccion.setCustomValidity("CP Incorrecto");
         esValido = false;
@@ -215,7 +209,7 @@ formulario.addEventListener('submit', function(event) {
         cpDireccion.setCustomValidity("");
     }
 
-    // C) Validar NIFs de Familiares (Iteramos sobre todos los campos de NIF familiar)
+    // C) Validar NIFs de Familiares 
     document.querySelectorAll('.familiar-nif').forEach(inputNif => {
         if (!validarLetraNIF(inputNif.value)) {
             inputNif.setCustomValidity("NIF Incorrecto");
@@ -226,20 +220,19 @@ formulario.addEventListener('submit', function(event) {
         }
     });
 
-    // 3. Si todo es válido, CONSTRUIMOS EL OBJETO
+    // 3. Si todo es válido, construye el objeto
     if (formulario.checkValidity() && esValido) {
         crearObjetoAlumno();
     } else {
-        // Si falla algo nativo (required), el navegador lo mostrará gracias a was-validated
+        // Si falla algo obligatorio (required), el navegador lo mostrará con was-validated
         console.log("Formulario no válido");
     }
 });
 
 /**
- * Función Principal: Recoge datos y usa el BUILDER
+ * Recoge datos y usa el builder
  */
 function crearObjetoAlumno() {
-    // Instanciamos el Builder
     const builder = new AlumnoBuilder();
 
     // A. Datos Personales
@@ -288,10 +281,8 @@ function crearObjetoAlumno() {
 
     builder.setDatosMedicos(alergias, medicacion);
 
-    // F. CONSTRUIR (BUILD)
+    // F. Hacer y mostrar en el modal
     const alumnoFinal = builder.build();
-    
-    // G. Mostrar en Modal
     mostrarModalResumen(alumnoFinal);
 }
 
@@ -301,7 +292,7 @@ function crearObjetoAlumno() {
 function mostrarModalResumen(alumno) {
     const modalBody = document.getElementById('modalBodyContent');
     
-    // Usamos el método del PROTOTYPE definido en clases.js
+    // Usamos el método del prototype definido en clases.js
     modalBody.innerHTML = alumno.mostrarResumen();
 
     // Abrir modal usando Bootstrap
@@ -310,12 +301,10 @@ function mostrarModalResumen(alumno) {
     modalBootstrap.show();
 }
 
-// ==========================================
 // 5. FUNCIONES DE UTILIDAD (Helpers)
-// ==========================================
 
 /**
- * Valida la letra del NIF matemáticamente (Modulo 23)
+ * Valida la letra del NIF
  */
 function validarLetraNIF(nif) {
     if (!nif || nif.length < 9) return false;
@@ -335,7 +324,7 @@ function validarLetraNIF(nif) {
 }
 
 /**
- * NUEVA VERSIÓN: Obtiene array de valores de un grupo de checkboxes
+ * Obtiene array de valores de un grupo de checkboxes
  */
 function obtenerValoresMultiples(idContenedor) {
     const contenedor = document.getElementById(idContenedor);
@@ -348,9 +337,8 @@ function obtenerValoresMultiples(idContenedor) {
     return Array.from(checkboxesMarcados).map(cb => cb.value);
 }
 
-// ==========================================
-// 6. CONFIRMACIÓN FINAL (Botón del Modal)
-// ==========================================
+
+// 6. CONFIRMACIÓN FINAL
 
 document.getElementById('btnConfirmar').addEventListener('click', () => {
     // 1. Cerrar el modal
@@ -359,7 +347,7 @@ document.getElementById('btnConfirmar').addEventListener('click', () => {
     modalBootstrap.hide();
 
     // 2. Simular envío 
-    alert("¡ÉXITO! \n\nLos datos del alumno han sido registrados y enviados al sistema correctamente.");
+    alert("Los datos del alumno han sido registrados y enviados al sistema correctamente.");
 
     // 3. Limpiar el formulario y las validaciones visuales
     const formulario = document.getElementById('registroForm');
@@ -375,7 +363,7 @@ document.getElementById('btnConfirmar').addEventListener('click', () => {
 });
 
 /**
- * NUEVA FUNCIÓN: Genera una lista de checkboxes dentro de un div
+ * Genera una lista de checkboxes dentro de un div
  */
 function cargarCheckboxes(idContenedor, arrayDatos, nombreGrupo) {
     const contenedor = document.getElementById(idContenedor);
@@ -395,7 +383,6 @@ function cargarCheckboxes(idContenedor, arrayDatos, nombreGrupo) {
         input.value = dato;
         // El ID debe ser único, usamos el nombre del grupo y el índice
         input.id = `${nombreGrupo}_${index}`;
-        // Name igual para agruparlos (útil si se enviara por POST tradicional)
         input.name = nombreGrupo;
 
         // Crear la etiqueta (label)

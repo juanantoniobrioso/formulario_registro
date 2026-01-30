@@ -1,9 +1,3 @@
-/**
- * PATRÓN PROTOTYPE (Implícito en las Clases ES6)
- * Definimos la clase Alumno. Los métodos definidos dentro de la clase 
- * (como mostrarResumen) se agregan automáticamente al "prototype", 
- * ahorrando memoria.
- */
 class Alumno {
     constructor() {
         this.datosPersonales = {
@@ -13,7 +7,7 @@ class Alumno {
             lenguaMaterna: '',
             idiomas: []
         };
-        this.familiares = []; // Array de objetos
+        this.familiares = []; 
         this.direccion = {
             pais: '',
             ciudad: '',
@@ -65,11 +59,6 @@ class Alumno {
     }
 }
 
-/**
- * PATRÓN BUILDER
- * Se encarga de construir el objeto Alumno paso a paso.
- * Permite el "encadenamiento de métodos" (return this).
- */
 class AlumnoBuilder {
     constructor() {
         this.alumno = new Alumno();
